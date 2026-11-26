@@ -241,11 +241,7 @@ export const Home: React.FC<{ onViewService: (tab?: string) => void; onGoArticle
 
   const handleBookTherapy = () => onViewService('booking');
 
-  const handleSupport = () => {
-    const el = document.getElementById('support-our-work');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
+  const handleSupport = () => onViewService('mbcare');
   return (
     <main className="flex-1 w-full bg-[#F4F1EA] text-[#2B2E2B]">
       {/* HERO */}
@@ -278,7 +274,7 @@ export const Home: React.FC<{ onViewService: (tab?: string) => void; onGoArticle
                 onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#047857')}
                 onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#059669')}
               >
-                Support Our Work
+                Explore Mental Beacon
               </button>
               <button
                 onClick={handleBookTherapy}
@@ -293,7 +289,7 @@ export const Home: React.FC<{ onViewService: (tab?: string) => void; onGoArticle
                 onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#ECFDF5')}
                 onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
               >
-                Book Therapy
+                Find Support
               </button>
             </div>
             <div className="flex gap-8 border-t border-white/10 pt-6">

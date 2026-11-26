@@ -72,10 +72,10 @@ export const MBCare: React.FC<{ onBook: () => void; onGoHome: () => void; onInta
       <section className="py-16 px-4 bg-[#F3EDE1]">
         <div className="max-w-5xl mx-auto text-center">
           <span className="text-xs font-bold tracking-[0.16em] uppercase text-[#1B462A]/70 mb-3 block">Not ready to commit?</span>
-          <h2 className="text-3xl font-bold mb-4">Book a free 5-minute discovery call now</h2>
+          <h2 className="text-3xl font-bold mb-4">Book a free 15-minute discovery call now</h2>
           <p className="text-[#3F5A47] mb-6 max-w-2xl mx-auto">If you are not ready to commit to sessions without understanding MB Care as an option, you can book a free 5-minute discovery call to ask questions and learn more.</p>
           <div className="flex gap-3 justify-center flex-wrap">
-            <a href="tel:+254796192656" className="px-6 py-3 rounded-md border border-[#1B462A] text-[#1B462A] font-semibold hover:bg-[#1B462A] hover:text-[#F3EDE1]">Book a free 5-minute discovery call</a>
+            <a href="tel:+254796192656" className="px-6 py-3 rounded-md border border-[#1B462A] text-[#1B462A] font-semibold hover:bg-[#1B462A] hover:text-[#F3EDE1]">Book a free 15-minute discovery call</a>
             <button onClick={onBook} className="px-6 py-3 rounded-md bg-[#1B462A] text-[#F3EDE1] font-semibold hover:opacity-90">Book a session</button>
           </div>
         </div>

@@ -28,7 +28,7 @@ interface NavbarProps {
 
 const MAIN_LINKS = [
   { id: 'home', label: 'Home' },
-  { id: 'approach', label: 'Our Approach' },
+  //{ id: 'approach', label: 'Our Approach' },
   { id: 'mbcare', label: 'MB Care' },
   { id: 'booking', label: 'Booking' },
   { id: 'underdev', label: 'Resources' },
