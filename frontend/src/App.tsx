@@ -116,13 +116,17 @@ export const App: React.FC = () => {
     }
 
     return (
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="mb-4 flex items-center justify-between">
-          <button onClick={() => setCurrentTab('home')} className="text-xs font-semibold text-[#2E6F40] hover:text-[#1B4326] flex items-center space-x-1">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => setCurrentTab('home')}
+            className="min-h-[40px] px-2.5 -ml-2.5 rounded-lg text-xs sm:text-sm font-semibold text-[var(--text-eyebrow)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card-sage)]/30 flex items-center gap-1 transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2"
+          >
             <span>← Back to Home</span>
           </button>
-          <span className="text-xs text-[#2B2E2B]/70 font-medium">
-            Connected as <strong className="text-[#1B4326]">@{username}</strong>
+          <span className="text-xs text-[var(--text-body)]/75 font-medium truncate">
+            Connected as <strong className="text-[var(--text-primary)]">@{username}</strong>
           </span>
         </div>
 
@@ -160,7 +164,7 @@ export const App: React.FC = () => {
         </div>
       </Suspense>
 
-      <Footer />
+      <Footer onNavigate={setCurrentTab} />
 
       <Suspense fallback={null}>
         {isTransparencyOpen && (

@@ -7,6 +7,7 @@
 :root {
   /* Backgrounds */
   --bg-primary: #F4F1EA;        /* Warm cream canvas */
+  --bg-paper: #FAF8F4;          /* Warm paper reading surface */
   --bg-card-white: #FFFFFF;     /* Crisp white focal cards */
   --bg-card-sage: #B9D2B9;      /* Soft sage feature pills */
   --bg-banner-dark: #1B4326;    /* Deep forest green banner/footer */
@@ -17,14 +18,25 @@
   --text-eyebrow: #2E6F40;      /* Medium green for uppercase labels */
   --text-on-dark: #F4F1EA;      /* Cream text on dark green surfaces */
   --text-accent-gold: #C8B87E;  /* Muted gold eyebrow on dark surfaces */
+  --tracking-display: -0.015em;
+  --text-sm: 0.8125rem;
 
   /* Borders & Accents */
   --accent-primary: #2E6F40;    /* Leaf green for primary buttons/icons */
-  --border-strong: #1B4326;     /* 2px solid dark forest border */
+  --accent: #2E6F40;
+  --border-strong: #1B4326;     /* Dark forest border */
   --border-subtle: #D8D4C9;     /* Soft warm divider */
+  --shadow-sm: 0 1px 2px rgba(27, 67, 38, 0.06);
+  --shadow-md: 0 8px 24px rgba(27, 67, 38, 0.12);
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     background-color: var(--bg-primary);
     color: var(--text-body);
@@ -35,7 +47,7 @@
   h1, h2, h3, h4, .font-heading {
     color: var(--text-primary);
     font-family: 'Fraunces', Georgia, serif;
-    letter-spacing: -0.015em;
+    letter-spacing: var(--tracking-display);
   }
 }
 

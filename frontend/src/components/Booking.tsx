@@ -201,6 +201,9 @@ export const Booking: React.FC<{ onGoHome?: () => void }> = ({ onGoHome }) => {
   const [notes, setNotes] = useState('');
   const [emergencyName, setEmergencyName] = useState('');
   const [emergencyPhone, setEmergencyPhone] = useState('');
+  const [emergencyRelation, setEmergencyRelation] = useState('');
+  const [selfHarm, setSelfHarm] = useState<'yes' | 'no' | null>(null);
+  const [contactConsent, setContactConsent] = useState<'yes' | 'no' | null>(null);
   // checkout
   const [policy, setPolicy] = useState(false);
   const [mpesa, setMpesa] = useState('');
@@ -223,6 +226,9 @@ export const Booking: React.FC<{ onGoHome?: () => void }> = ({ onGoHome }) => {
     if (!focusArea) e.focusArea = 'Select a primary focus area.';
     if (focusArea === 'Other' && otherFocus.trim().length < 2) e.otherFocus = 'Please describe your focus area.';
     if (!prevTherapy) e.prevTherapy = 'Please indicate previous therapy experience.';
+    if (!selfHarm) e.selfHarm = 'Please answer this question.';
+    if (!contactConsent) e.contactConsent = 'Please indicate your consent.';
+    if (!emergencyRelation) e.emergencyRelation = 'Select how the contact is related.';
     if (emergencyName.trim().length < 2) e.emergencyName = 'Enter emergency contact name.';
     const edigits = emergencyPhone.replace(/[\s()+-]/g, '');
     if (!/^\d{9,13}$/.test(edigits)) e.emergencyPhone = 'Enter a valid phone number.';
@@ -370,7 +376,7 @@ export const Booking: React.FC<{ onGoHome?: () => void }> = ({ onGoHome }) => {
                 </h3>
                 <p className="text-[#3F5A47] text-sm mb-4">
                   {plan === 'package'
-                    ? 'Pick a date and time for each session. Sessions run for 2 hours, once per week.'
+                    ? 'Pick a date and time for each session. Sessions run for 1 hour, once per week.'
                     : 'Select a date, then choose a time that works for you.'}
                 </p>
 
@@ -441,7 +447,7 @@ export const Booking: React.FC<{ onGoHome?: () => void }> = ({ onGoHome }) => {
 
                     {!validateScheduling() && pkgSlots.some((s) => s.date || s.time) && (
                       <p className="text-sm text-[#1B462A] bg-[#E8E0CF] px-3 py-2 rounded-md">
-                        Please fill all 4 slots with unique date & time combinations, one session per week (sessions are 2 hours).
+                        Please fill all 4 slots with unique date & time combinations, one session per week (sessions are 1 hour).
                       </p>
                     )}
                   </div>
@@ -543,6 +549,35 @@ export const Booking: React.FC<{ onGoHome?: () => void }> = ({ onGoHome }) => {
                   </div>
 
                   <div>
+                    <label className="block font-semibold mb-1">Are you currently experiencing any thoughts of harming yourself or others? <span className="text-red-600">*</span></label>
+                    <div className="flex gap-3">
+                      {(['yes', 'no'] as const).map((v) => (
+                        <label key={v} className={`flex gap-2 items-center p-2 rounded-md border cursor-pointer ${selfHarm === v ? 'border-[#1B462A] bg-[#F3EDE1]' : 'border-[#1B462A]/20'}`}>
+                          <input type="radio" name="selfHarm" checked={selfHarm === v} onChange={() => setSelfHarm(v)} />
+                          <span>{v === 'yes' ? 'Yes' : 'No'}</span>
+                        </label>
+                      ))}
+                    </div>
+                    {errors.selfHarm && <span className="text-sm text-[#1B462A] bg-[#E8E0CF] px-2 py-1 rounded mt-1 inline-block">{errors.selfHarm}</span>}
+                  </div>
+
+                  <div>
+                    <label className="block font-semibold mb-1">Do you consent to MB Care contacting you regarding your registration, inquiries and requested services? <span className="text-red-600">*</span></label>
+                    <div className="flex gap-3">
+                      {(['yes', 'no'] as const).map((v) => (
+                        <label key={v} className={`flex gap-2 items-center p-2 rounded-md border cursor-pointer ${contactConsent === v ? 'border-[#1B462A] bg-[#F3EDE1]' : 'border-[#1B462A]/20'}`}>
+                          <input type="radio" name="contactConsent" checked={contactConsent === v} onChange={() => setContactConsent(v)} />
+                          <span>{v === 'yes' ? 'Yes' : 'No'}</span>
+                        </label>
+                      ))}
+                    </div>
+                    {contactConsent === 'no' && (
+                      <p className="text-sm text-red-600 mt-1">we cannot contact you regarding your appointment. Reconsider</p>
+                    )}
+                    {errors.contactConsent && <span className="text-sm text-[#1B462A] bg-[#E8E0CF] px-2 py-1 rounded mt-1 inline-block">{errors.contactConsent}</span>}
+                  </div>
+
+                  <div>
                     <label className="block font-semibold mb-1">Optional notes for your therapist</label>
                     <textarea value={notes} onChange={(e) => setNotes(e.target.value)} className="w-full px-3 py-2 border border-[#1B462A] rounded-md" rows={3} />
                   </div>
@@ -558,6 +593,17 @@ export const Booking: React.FC<{ onGoHome?: () => void }> = ({ onGoHome }) => {
                       <input value={emergencyPhone} onChange={(e) => setEmergencyPhone(e.target.value)} className="w-full px-3 py-2 border border-[#1B462A] rounded-md" />
                       {errors.emergencyPhone && <span className="text-sm text-[#1B462A] bg-[#E8E0CF] px-2 py-1 rounded mt-1 inline-block">{errors.emergencyPhone}</span>}
                     </div>
+                  </div>
+                  <div>
+                    <label className="block font-semibold mb-1">Relationship to you</label>
+                    <select value={emergencyRelation} onChange={(e) => setEmergencyRelation(e.target.value)} className="w-full px-3 py-2 border border-[#1B462A] rounded-md">
+                      <option value="">Select...</option>
+                      <option value="Parent/Guardian">Parent/Guardian</option>
+                      <option value="Spouse/Partner">Spouse/Partner</option>
+                      <option value="Friend/Colleague">Friend/Colleague</option>
+                      <option value="Sibling/Relative">Sibling/Relative</option>
+                    </select>
+                    {errors.emergencyRelation && <span className="text-sm text-[#1B462A] bg-[#E8E0CF] px-2 py-1 rounded mt-1 inline-block">{errors.emergencyRelation}</span>}
                   </div>
                 </div>
 

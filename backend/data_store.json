@@ -512,11 +512,11 @@
       "service_in_progress": 10,
       "chat": 5,
       "analytics": 3,
-      "home": 171,
+      "home": 223,
       "approach": 35,
-      "mbcare": 53,
-      "booking": 53,
-      "underdev": 30,
+      "mbcare": 58,
+      "booking": 58,
+      "underdev": 35,
       "intake": 2
     }
   }
