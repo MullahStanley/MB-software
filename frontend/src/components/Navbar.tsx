@@ -285,6 +285,20 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab, usern
             <button
               type="button"
               onClick={() => {
+                setCurrentTab('articles');
+                setMobileOpen(false);
+              }}
+              className={`flex items-center w-full text-left min-h-[44px] px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2 ${
+                currentTab === 'articles'
+                  ? 'bg-[var(--bg-banner-dark)] text-[var(--text-on-dark)]'
+                  : 'text-[var(--text-body)] hover:bg-[var(--bg-card-sage)]/35'
+              }`}
+            >
+              Articles
+            </button>
+            <button
+              type="button"
+              onClick={() => {
                 setCurrentTab('booking');
                 setMobileOpen(false);
               }}

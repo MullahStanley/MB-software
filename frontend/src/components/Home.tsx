@@ -333,17 +333,13 @@ export const Home: React.FC<{ onViewService: (tab?: string) => void; onGoArticle
             </button>
           </div>
 
-          <p className="md:hidden text-xs font-medium text-[#2E6F40] mb-3">
-            Swipe articles → Tap any card to read
-          </p>
-
-          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-2 scrollbar-none md:grid md:grid-cols-3 md:gap-6 md:mx-0 md:px-0 md:pb-0 md:overflow-visible">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
             {COMMUNITY_ARTICLES.map((a) => (
               <button
                 key={a.id}
                 type="button"
                 onClick={() => setActiveArticleId(a.id)}
-                className="w-[82vw] max-w-[330px] md:w-auto md:max-w-none shrink-0 snap-start text-left cursor-pointer rounded-2xl overflow-hidden border border-[#D8D4C9] shadow-sm transition-transform transition-shadow duration-200 hover:-translate-y-1 hover:shadow-md active:scale-[0.99] motion-reduce:transition-none motion-reduce:transform-none flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E6F40] focus-visible:ring-offset-2"
+                className="w-full text-left cursor-pointer rounded-2xl overflow-hidden border border-[#D8D4C9] shadow-sm transition-transform transition-shadow duration-200 hover:-translate-y-1 hover:shadow-md active:scale-[0.99] motion-reduce:transition-none motion-reduce:transform-none flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E6F40] focus-visible:ring-offset-2"
                 style={{ background: a.bg, color: a.color }}
               >
                 <img src={a.img} alt={a.title} loading="lazy" className="w-full h-44 sm:h-[180px] object-cover" />

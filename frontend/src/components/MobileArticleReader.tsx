@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -68,6 +69,9 @@ export const MobileArticleReader: React.FC<MobileArticleReaderProps> = ({
 
   const panelRef = useRef<HTMLDivElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
   const dragRef = useRef<{
     startY: number;
     lastY: number;
@@ -78,15 +82,28 @@ export const MobileArticleReader: React.FC<MobileArticleReaderProps> = ({
     moved: boolean;
   } | null>(null);
 
-  // Lock background scroll and reset scroll position when switching articles.
+  // Lock background scroll across iOS Safari & Android Chrome without losing scroll position.
   useEffect(() => {
     if (!article) {
       setShown(false);
       return;
     }
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const scrollY = window.scrollY;
+    const html = document.documentElement;
+    const body = document.body;
+
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+    const prevBodyPosition = body.style.position;
+    const prevBodyTop = body.style.top;
+    const prevBodyWidth = body.style.width;
+
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    body.style.position = 'fixed';
+    body.style.top = `-${scrollY}px`;
+    body.style.width = '100%';
 
     const raf = requestAnimationFrame(() => setShown(true));
     if (scrollerRef.current) {
@@ -98,16 +115,21 @@ export const MobileArticleReader: React.FC<MobileArticleReaderProps> = ({
     }
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') onCloseRef.current();
     };
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = prevOverflow;
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
+      body.style.position = prevBodyPosition;
+      body.style.top = prevBodyTop;
+      body.style.width = prevBodyWidth;
+      window.scrollTo(0, scrollY);
     };
-  }, [article, onClose]);
+  }, [Boolean(article)]);
 
   useEffect(() => {
     if (!article) return;
@@ -116,7 +138,7 @@ export const MobileArticleReader: React.FC<MobileArticleReaderProps> = ({
     }
   }, [article?.id]);
 
-  if (!article) return null;
+  if (!article || typeof document === 'undefined') return null;
 
   const wordCount = [article.summary, ...article.paragraphs]
     .join(' ')
@@ -152,7 +174,7 @@ export const MobileArticleReader: React.FC<MobileArticleReaderProps> = ({
     scrollerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Touch/pointer drag-to-dismiss on the mobile grabber/header (adapted from Hairline UI Sheet).
+  // Touch/pointer drag-to-dismiss on the mobile grabber/header.
   const writeTransform = (y: number, animate: boolean) => {
     const el = panelRef.current;
     if (!el) return;
@@ -216,12 +238,12 @@ export const MobileArticleReader: React.FC<MobileArticleReaderProps> = ({
 
   const fontLabel = fontSize === 'sm' ? 'Small' : fontSize === 'md' ? 'Medium' : 'Large';
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="mobile-reader-title"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
+      className="fixed inset-0 z-50 overflow-hidden sm:flex sm:items-center sm:justify-center sm:p-4"
     >
       {/* Backdrop scrim */}
       <button
@@ -234,13 +256,13 @@ export const MobileArticleReader: React.FC<MobileArticleReaderProps> = ({
         }`}
       />
 
-      {/* Responsive bottom sheet on mobile, centered editorial modal on desktop */}
+      {/* Responsive bottom sheet anchored to bottom-0 on mobile, centered modal on desktop */}
       <div
         ref={panelRef}
-        className={`relative z-10 flex flex-col w-full sm:max-w-3xl h-[94dvh] sm:h-auto sm:max-h-[90vh] bg-[var(--bg-primary)] text-[var(--text-body)] rounded-t-[24px] sm:rounded-2xl border-t sm:border border-[var(--border-subtle)] shadow-lg overflow-hidden transition-all duration-300 ease-out motion-reduce:transition-none ${
+        className={`fixed inset-x-0 bottom-0 sm:relative sm:inset-auto z-10 flex flex-col w-full sm:max-w-3xl h-[92dvh] sm:h-auto sm:max-h-[90vh] bg-[var(--bg-primary)] text-[var(--text-body)] rounded-t-[24px] sm:rounded-2xl border-t sm:border border-[var(--border-subtle)] shadow-lg overflow-hidden transition-all duration-300 ease-out motion-reduce:transition-none ${
           shown
             ? 'translate-y-0 sm:scale-100 opacity-100'
-            : 'translate-y-8 sm:translate-y-0 sm:scale-95 opacity-0'
+            : 'translate-y-full sm:translate-y-0 sm:scale-95 opacity-0'
         }`}
       >
         {/* Sticky mobile grabber + reader toolbar + reading progress */}
@@ -312,9 +334,9 @@ export const MobileArticleReader: React.FC<MobileArticleReaderProps> = ({
         {/* Scrollable editorial body */}
         <div
           ref={scrollerRef}
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-[var(--bg-paper)] px-5 py-6 sm:px-10 sm:py-8"
+          className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain bg-[var(--bg-paper)] px-5 py-6 sm:px-10 sm:py-8"
         >
-          <article className="max-w-[65ch] mx-auto">
+          <article className="w-full max-w-[65ch] mx-auto break-words [overflow-wrap:anywhere]">
             {article.img && (
               <div className="mb-6 rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-primary)]">
                 <img
@@ -410,7 +432,7 @@ export const MobileArticleReader: React.FC<MobileArticleReaderProps> = ({
                   className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-card-sage)]/40 active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2"
                 >
                   <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-                  <span className="hidden xs:inline sm:inline">Prev</span>
+                  <span>Prev</span>
                 </button>
                 <button
                   type="button"
@@ -419,7 +441,7 @@ export const MobileArticleReader: React.FC<MobileArticleReaderProps> = ({
                   aria-label="Next article"
                   className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-card-sage)]/40 active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2"
                 >
-                  <span className="hidden xs:inline sm:inline">Next</span>
+                  <span>Next</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               </>
@@ -435,6 +457,7 @@ export const MobileArticleReader: React.FC<MobileArticleReaderProps> = ({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

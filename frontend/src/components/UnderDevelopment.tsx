@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, BookOpen, Clock, Download, ExternalLink, Search, X } from 'lucide-react';
+import { ArrowLeft, Clock, Download, ExternalLink, Search, X } from 'lucide-react';
 import { COMMUNITY_ARTICLES, CommunityArticle } from '../data/communityArticles';
 import { MobileArticleReader, ReaderArticle } from './MobileArticleReader';
 
@@ -183,29 +183,6 @@ export const UnderDevelopment: React.FC<{ onGoHome: () => void; onGoArticles: ()
             </div>
           )}
 
-          {/* Link to Psychoeducation Guides */}
-          <div className="mb-10 sm:mb-14 p-5 sm:p-6 rounded-2xl bg-[var(--bg-card-white)] border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-[var(--bg-card-sage)]/60 flex items-center justify-center shrink-0 text-[var(--text-primary)]">
-                <BookOpen className="w-5 h-5" aria-hidden="true" />
-              </div>
-              <div>
-                <h2 className="text-lg font-serif tracking-tight text-[var(--text-primary)]">
-                  Explore Psychoeducation & Nervous System Guides
-                </h2>
-                <p className="text-sm text-[var(--text-body)]/80 mt-0.5">
-                  Deep-dive guides on burnout recovery, boundaries, vagal tone, and somatic grounding.
-                </p>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={onGoArticles}
-              className="shrink-0 inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-[var(--bg-banner-dark)] text-[var(--text-on-dark)] text-sm font-semibold hover:bg-[var(--accent-primary)] active:translate-y-px transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2"
-            >
-              Open Guides →
-            </button>
-          </div>
 
           {/* Free resources strip */}
           <div className="rounded-2xl p-6 sm:p-10 md:p-14 grid md:grid-cols-2 gap-6 sm:gap-10 items-center bg-[var(--bg-banner-dark)] text-[var(--text-on-dark)]">
